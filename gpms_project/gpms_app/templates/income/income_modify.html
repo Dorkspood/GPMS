@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'income_modify' %}">
+<h2>Modify Income</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Income ID</th>
+            <th>Source</th>
+            <th>Amount</th>
+            <th>Date Received</th>
+            <th>Description</th>
+            <th>Received By</th>
+            <th>Reference Number</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_income_id" placeholder="Search Income ID"></td>
+            <td><input type="text" class="form-control" name="search_source" placeholder="Search Source"></td>
+            <td><input type="number" class="form-control" name="search_amount" placeholder="Search Amount"></td>
+            <td><input type="date" class="form-control" name="search_date_received" placeholder="Search Date Received"></td>
+            <td><input type="text" class="form-control" name="search_description" placeholder="Search Description"></td>
+            <td><input type="number" class="form-control" name="search_received_by" placeholder="Search Received By"></td>
+            <td><input type="text" class="form-control" name="search_reference_number" placeholder="Search Reference Number"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for income in incomes %}
+        <tr>
+            <td>{{ income.income_id }}</td>
+            <td>{{ income.source }}</td>
+            <td>{{ income.amount }}</td>
+            <td>{{ income.date_received }}</td>
+            <td>{{ income.description }}</td>
+            <td>{{ income.received_by }}</td>
+            <td>{{ income.reference_number }}</td>
+            <td>
+                <a href="{% url 'income_update' income.income_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'income_delete' income.income_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No income found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'income_create' %}" class="btn btn-success">Add New Income</a>
+</form>
+{% endblock %}

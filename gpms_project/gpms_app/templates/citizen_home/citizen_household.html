@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Household Details</h2>
+  {% if household %}
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Household Information</h5>
+        <p class="card-text">Household ID: {{ household.household_id }}</p>
+        <p class="card-text">Address: {{ household.address }}</p>
+        <p class="card-text">Total Household Income: ₹{{ household.total_income }}</p>
+      </div>
+    </div>
+    
+    {% if household_members %}
+      <div class="card mt-4">
+        <div class="card-body">
+          <h5 class="card-title">Household Members</h5>
+          <ul class="list-group list-group-flush">
+            {% for member in household_members %}
+              <li class="list-group-item">{{ member.name }} - Income: ₹{{ member.income }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+  {% else %}
+    <p>You are not associated with any household.</p>
+  {% endif %}
+{% endblock %}

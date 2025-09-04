@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Modify Citizens</h2>
+<form method="get" action="{% url 'citizens_modify' %}">
+<table class="table">
+    <thead>
+        <tr>
+            <th>Citizen ID</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Date of Birth</th>
+            <th>Educational Qualification</th>
+            <th>Income</th>
+            <th>Household</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_citizen_id" placeholder="Search Citizen ID"></td>
+            <td><input type="text" class="form-control" name="search_name" placeholder="Search Name"></td>
+            <td><input type="text" class="form-control" name="search_gender" placeholder="Search Gender"></td>
+            <td><input type="date" class="form-control" name="search_dob"></td>
+            <td><input type="text" class="form-control" name="search_education" placeholder="Search Education"></td>
+            <td><input type="number" class="form-control" name="search_income" placeholder="Search Income"></td>
+            <td><input type="number" class="form-control" name="search_household" placeholder="Search Household"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for citizen in citizens %}
+        <tr>
+            <td>{{ citizen.citizen_id.user_id }}</td>
+            <td>{{ citizen.name }}</td>
+            <td>{{ citizen.gender }}</td>
+            <td>{{ citizen.dob }}</td>
+            <td>{{ citizen.educational_qualification }}</td>
+            <td>{{ citizen.income }}</td>
+            <td>{{ citizen.household.household_id|default:"Not assigned" }}</td>
+            <td>
+                <a href="{% url 'citizen_update' citizen.citizen_id.user_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'citizen_delete' citizen.citizen_id.user_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8">No citizens found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</form>
+<a href="{% url 'citizen_create' %}" class="btn btn-success mb-3">Add New Citizen</a>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'tax_modify' %}">
+<h2>Modify Tax</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tax ID</th>
+            <th>Citizen</th>
+            <th>Tax Type</th>
+            <th>Amount</th>
+            <th>Assessment Year</th>
+            <th>Payment Status</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_tax_id" placeholder="Search Tax ID"></td>
+            <td><input type="number" class="form-control" name="search_citizen" placeholder="Search Citizen"></td>
+            <td><input type="text" class="form-control" name="search_tax_type" placeholder="Search Tax Type"></td>
+            <td><input type="number" class="form-control" name="search_amount" placeholder="Search Amount"></td>
+            <td><input type="number" class="form-control" name="search_assessment_year" placeholder="Search Assessment Year"></td>
+            <td><input type="text" class="form-control" name="search_payment_status" placeholder="Search Payment Status"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tax in taxes %}
+        <tr>
+            <td>{{ tax.tax_id }}</td>
+            <td>{{ tax.citizen }}</td>
+            <td>{{ tax.tax_type }}</td>
+            <td>{{ tax.amount }}</td>
+            <td>{{ tax.assessment_year }}</td>
+            <td>{{ tax.payment_status }}</td>
+            <td>
+                <a href="{% url 'tax_update' tax.tax_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'tax_delete' tax.tax_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No tax found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'tax_create' %}" class="btn btn-success">Add New Tax</a>
+</form>
+{% endblock %}

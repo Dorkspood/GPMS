@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'scheme_enrollment_modify' %}">
+<h2>Modify Scheme Enrollments</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Scheme Enrollment ID</th>
+            <th>Citizen</th>
+            <th>Scheme</th>
+            <th>Enrollment Date</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_enrollment_id" placeholder="Search Scheme Enrollment ID"></td>
+            <td><input type="number" class="form-control" name="search_citizen" placeholder="Search Citizen"></td>
+            <td><input type="number" class="form-control" name="search_scheme" placeholder="Search Scheme"></td>
+            <td><input type="date" class="form-control" name="search_enrollment_date" placeholder="Search Enrollment Date"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for enrollment in enrollments %}
+        <tr>
+            <td>{{ enrollment.enrollment_id }}</td>
+            <td>{{ enrollment.citizen }}</td>
+            <td>{{ enrollment.scheme }}</td>
+            <td>{{ enrollment.enrollment_date }}</td>
+            <td>
+                <a href="{% url 'scheme_enrollment_update' enrollment.enrollment_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'scheme_enrollment_delete' enrollment.enrollment_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No scheme enrollments found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'scheme_enrollment_create' %}" class="btn btn-success">Add New Scheme Enrollment</a>
+</form>
+{% endblock %}

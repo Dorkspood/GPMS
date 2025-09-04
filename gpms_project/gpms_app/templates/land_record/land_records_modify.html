@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'land_records_modify' %}">
+<h2>Modify Land Records</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Land Record ID</th>
+            <th>Citizen</th>
+            <th>Area (in acres)</th>
+            <th>Land Type</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_land_id" placeholder="Search Land Record ID"></td>
+            <td><input type="number" class="form-control" name="search_citizen" placeholder="Search Citizen"></td>
+            <td><input type="number" class="form-control" name="search_area_acres" placeholder="Search Area (in acres)"></td>
+            <td><input type="text" class="form-control" name="search_land_type" placeholder="Search Land Type"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for land_record in land_records %}
+        <tr>
+            <td>{{ land_record.land_id }}</td>
+            <td>{{ land_record.citizen }}</td>
+            <td>{{ land_record.area_acres }}</td>
+            <td>{{ land_record.land_type }}</td>
+            <td>
+                <a href="{% url 'land-record-update' land_record.land_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'land-record-delete' land_record.land_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No land records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'land-record-create' %}" class="btn btn-success">Add New Land Record</a>
+</form>
+{% endblock %}

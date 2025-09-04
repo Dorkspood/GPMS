@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ action }} Scheme Enrollment</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-group">
+        {{ form.citizen.errors }}
+        <label for="{{ form.citizen.id_for_label }}">Citizen:</label>
+        {{ form.citizen }}
+    </div>
+    <div class="form-group">
+        {{ form.scheme.errors }}
+        <label for="{{ form.scheme.id_for_label }}">Scheme:</label>
+        {{ form.scheme }}
+    </div>
+    <div class="form-group">
+        {{ form.enrollment_date.errors }}
+        <label for="{{ form.enrollment_date.id_for_label }}">Enrollment Date:</label>
+        {{ form.enrollment_date }}
+    </div>
+    <button type="submit" class="btn btn-primary">{{ action }}</button>
+    <a href="{% url 'scheme_enrollment_modify' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

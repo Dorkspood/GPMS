@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ action }} Census Data</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-group">
+        {{ form.citizen.errors }}
+        <label for="{{ form.citizen.id_for_label }}">Citizen:</label>
+        {{ form.citizen }}
+    </div>
+    <div class="form-group">
+        {{ form.event_type.errors }}
+        <label for="{{ form.event_type.id_for_label }}">Event Type:</label>
+        {{ form.event_type }}
+    </div>
+    <div class="form-group">
+        {{ form.event_date.errors }}
+        <label for="{{ form.event_date.id_for_label }}">Event Date:</label>
+        {{ form.event_date }}
+    </div>
+    <div class="form-group">
+        {{ form.details.errors }}
+        <label for="{{ form.details.id_for_label }}">Details:</label>
+        {{ form.details }}
+    </div>
+    <button type="submit" class="btn btn-primary">{{ action }}</button>
+    <a href="{% url 'census_data_modify' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

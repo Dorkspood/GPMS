@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Welfare Schemes</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Scheme ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Budget Allocation</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for scheme in welfare_schemes %}
+        <tr>
+            <td>{{ scheme.scheme_id }}</td>
+            <td>{{ scheme.name }}</td>
+            <td>{{ scheme.description }}</td>
+            <td>₹{{ scheme.budget_allocation|floatformat:2 }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No welfare schemes found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

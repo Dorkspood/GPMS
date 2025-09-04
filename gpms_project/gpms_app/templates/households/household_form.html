@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ action }} Household</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-group">
+        {{ form.address.errors }}
+        <label for="{{ form.address.id_for_label }}">Address:</label>
+        {{ form.address }}
+    </div>
+    <button type="submit" class="btn btn-primary">{{ action }}</button>
+    <a href="{% url 'household_modify' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

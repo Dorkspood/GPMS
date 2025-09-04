@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'environmental_data_modify' %}">
+<h2>Modify Environmental Data</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Data ID</th>
+            <th>Data Type</th>
+            <th>Value</th>
+            <th>Unit</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_data_id" placeholder="Search Data ID"></td>
+            <td><input type="text" class="form-control" name="search_data_type" placeholder="Search Data Type"></td>
+            <td><input type="number" class="form-control" name="search_value" placeholder="Search Value"></td>
+            <td><input type="text" class="form-control" name="search_unit" placeholder="Search Unit"></td>
+            <td><input type="number" class="form-control" name="search_year" placeholder="Search Year"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for data in environmental_data %}
+        <tr>
+            <td>{{ data.data_id }}</td>
+            <td>{{ data.data_type }}</td>
+            <td>{{ data.value }}</td>
+            <td>{{ data.unit }}</td>
+            <td>{{ data.year }}</td>
+            <td>
+                <a href="{% url 'environmental_data_update' data.data_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'environmental_data_delete' data.data_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No environmental data found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'environmental_data_create' %}" class="btn btn-success">Add New Environmental Data</a>
+</form>
+{% endblock %}

@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <h2>Profile Information</h2>
+        <p class="text-muted">View and manage your profile details</p>
+    </div>
+
+    {% if user.role == 'citizen' and profile %}
+    <div class="profile-card">
+        <div class="profile-avatar">
+            <i class="fas fa-user-circle"></i>
+            <h3>{{ profile.name }}</h3>
+            <span class="badge">Citizen</span>
+        </div>
+        
+        <div class="profile-details">
+            <div class="detail-item">
+                <span class="label">Username</span>
+                <span class="value">{{ user.username }}</span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Citizen ID</span>
+                <span class="value">{{ profile.citizen_id.user_id }}</span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Gender</span>
+                <span class="value">{{ profile.gender }}</span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Date of Birth</span>
+                <span class="value">{{ profile.dob|date:"F d, Y" }}</span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Educational Qualification</span>
+                <span class="value">
+                    {% if profile.educational_qualification and profile.educational_qualification != 'Not specified' %}
+                        {{ profile.educational_qualification }}
+                    {% else %}
+                        Not specified
+                    {% endif %}
+                </span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Income</span>
+                <span class="value">{{ profile.income }}</span>
+            </div>
+        </div>
+    </div>
+
+    {% elif user.role == 'employee' %}
+    <div class="profile-card">
+        <div class="profile-avatar">
+            <i class="fas fa-user-tie"></i>
+            <h3>{{ profile.citizen.name }}</h3>
+            <span class="badge">Employee</span>
+        </div>
+        
+        <div class="profile-details">
+            <div class="detail-item">
+                <span class="label">Username</span>
+                <span class="value">{{ user.username }}</span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Employee ID</span>
+                <span class="value">{{ profile.employee_id.user_id }}</span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Role</span>
+                <span class="value">{{ profile.role }}</span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Gender</span>
+                <span class="value">{{ profile.citizen.gender }}</span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Date of Birth</span>
+                <span class="value">{{ profile.citizen.dob|date:"F d, Y" }}</span>
+            </div>
+            
+            <div class="detail-item">
+                <span class="label">Educational Qualification</span>
+                <span class="value">
+                    {% if profile.citizen.educational_qualification and profile.citizen.educational_qualification != 'Not specified' %}
+                        {{ profile.citizen.educational_qualification }}
+                    {% else %}
+                        Not specified
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    {% elif user.role == 'monitor' %}
+    <div class="profile-card">
+        <div class="profile-avatar">
+            <i class="fas fa-user-shield"></i>
+            <h3>{{ profile.name }}</h3>
+            <span class="badge">Monitor</span>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="profile-card">
+        <p class="no-profile">No profile information available.</p>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.profile-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.profile-header h2 {
+    font-size: 2rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.profile-header p {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+.profile-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.profile-avatar {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.profile-avatar i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.profile-avatar h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.profile-details {
+    padding: 2rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.label {
+    color: #64748b;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.value {
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.no-profile {
+    padding: 2rem;
+    text-align: center;
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+/* Custom colors for different roles */
+.profile-card[data-role="citizen"] .profile-avatar {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.profile-card[data-role="employee"] .profile-avatar {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.profile-card[data-role="monitor"] .profile-avatar {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+    .profile-container {
+        margin: 1rem auto;
+    }
+
+    .profile-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .profile-avatar {
+        padding: 1.5rem;
+    }
+
+    .profile-avatar i {
+        font-size: 3rem;
+    }
+
+    .detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .value {
+        font-size: 1.1rem;
+    }
+}
+
+/* Add subtle animation */
+.profile-card {
+    transition: transform 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Background pattern */
+body {
+    background-color: #f8fafc;
+    background-image: 
+        radial-gradient(#e2e8f0 1px, transparent 1px),
+        radial-gradient(#e2e8f0 1px, #f8fafc 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    background-attachment: fixed;
+}
+</style>
+{% endblock %}

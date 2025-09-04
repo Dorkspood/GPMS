@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Your Taxes</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tax ID</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Assessment Year</th>
+            <th>Payment Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tax in taxes %}
+        <tr>
+            <td>{{ tax.tax_id }}</td>
+            <td>{{ tax.get_tax_type_display }}</td>
+            <td>₹{{ tax.amount|floatformat:2 }}</td>
+            <td>{{ tax.assessment_year }}</td>
+            <td>{{ tax.payment_status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No tax records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

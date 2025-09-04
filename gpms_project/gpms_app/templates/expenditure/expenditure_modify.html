@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'expenditure_modify' %}">
+<h2>Modify Expenditure</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Expenditure ID</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Approved By</th>
+            <th>Bill Number</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_expenditure_id" placeholder="Search Expenditure ID"></td>
+            <td><input type="text" class="form-control" name="search_type" placeholder="Search Type"></td>
+            <td><input type="number" class="form-control" name="search_amount" placeholder="Search Amount"></td>
+            <td><input type="date" class="form-control" name="search_date" placeholder="Search Date"></td>
+            <td><input type="text" class="form-control" name="search_description" placeholder="Search Description"></td>
+            <td><input type="number" class="form-control" name="search_approved_by" placeholder="Search Approved By"></td>
+            <td><input type="text" class="form-control" name="search_bill_number" placeholder="Search Bill Number"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for expenditure in expenditures %}
+        <tr>
+            <td>{{ expenditure.expenditure_id }}</td>
+            <td>{{ expenditure.type }}</td>
+            <td>{{ expenditure.amount }}</td>
+            <td>{{ expenditure.date }}</td>
+            <td>{{ expenditure.description }}</td>
+            <td>{{ expenditure.approved_by }}</td>
+            <td>{{ expenditure.bill_number }}</td>
+            <td>
+                <a href="{% url 'expenditure_update' expenditure.expenditure_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'expenditure_delete' expenditure.expenditure_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No expenditure found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'expenditure_create' %}" class="btn btn-success">Add New Expenditure</a>
+</form>
+{% endblock %}

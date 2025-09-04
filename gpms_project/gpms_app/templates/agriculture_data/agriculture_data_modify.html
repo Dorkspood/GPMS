@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'agriculture_data_modify' %}">
+<h2>Modify Agriculture Data</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Agriculture Data ID</th>
+            <th>Land Record</th>
+            <th>Crop Type</th>
+            <th>Yield (in kg)</th>
+            <th>Revenue</th>
+            <th>Season</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_agriculture_id" placeholder="Search Agriculture Data ID"></td>
+            <td><input type="number" class="form-control" name="search_land_record_id" placeholder="Search Land Record ID"></td>
+            <td><input type="text" class="form-control" name="search_crop_type" placeholder="Search Crop Type"></td>
+            <td><input type="number" class="form-control" name="search_yield_kg" placeholder="Search Yield (in kg)"></td>
+            <td><input type="number" class="form-control" name="search_revenue" placeholder="Search Revenue"></td>
+            <td><input type="text" class="form-control" name="search_season" placeholder="Search Season"></td>
+            <td><input type="number" class="form-control" name="search_year" placeholder="Search Year"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for agri_data in agriculture_data %}
+        <tr>
+            <td>{{ agri_data.data_id }}</td>
+            <td>{{ agri_data.land_record }}</td>
+            <td>{{ agri_data.crop_type }}</td>
+            <td>{{ agri_data.yield_kg }}</td>
+            <td>{{ agri_data.revenue }}</td>
+            <td>{{ agri_data.season }}</td>
+            <td>{{ agri_data.year }}</td>
+            <td>
+                <a href="{% url 'agriculture_data_update' agri_data.data_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'agriculture_data_delete' agri_data.data_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No agriculture data found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</form>
+<a href="{% url 'agriculture_data_create' %}" class="btn btn-success">Add New Agriculture Data</a>
+{% endblock %}

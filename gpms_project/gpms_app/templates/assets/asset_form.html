@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ action }} Asset</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-group">
+        {{ form.type.errors }}
+        <label for="{{ form.type.id_for_label }}">Type:</label>
+        {{ form.type }}
+    </div>
+    <div class="form-group">
+        {{ form.location.errors }}
+        <label for="{{ form.location.id_for_label }}">Location:</label>
+        {{ form.location }}
+    </div>
+    <div class="form-group">
+        {{ form.installation_date.errors }}
+        <label for="{{ form.installation_date.id_for_label }}">Installation Date:</label>
+        {{ form.installation_date }}
+    </div>
+    <button type="submit" class="btn btn-primary">{{ action }}</button>
+    <a href="{% url 'assets_modify' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

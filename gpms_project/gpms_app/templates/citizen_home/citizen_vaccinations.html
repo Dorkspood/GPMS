@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Your Vaccinations</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Vaccine ID</th>
+            <th>Vaccine Type</th>
+            <th>Date Administered</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for vaccination in vaccinations %}
+        <tr>
+            <td>{{ vaccination.vaccination_id }}</td>
+            <td>{{ vaccination.get_vaccine_type_display }}</td>
+            <td>{{ vaccination.date_administered|date:"F d, Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No vaccination records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

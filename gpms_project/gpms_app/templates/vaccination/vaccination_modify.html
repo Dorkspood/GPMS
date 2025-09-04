@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'vaccination_modify' %}">
+<h2>Modify Vaccination Record</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Vaccination ID</th>
+            <th>Citizen</th>
+            <th>Vaccine</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_vaccination_id" placeholder="Search Vaccination ID"></td>
+            <td><input type="number" class="form-control" name="search_citizen" placeholder="Search Citizen"></td>
+            <td><input type="text" class="form-control" name="search_vaccine_type" placeholder="Search Vaccine Type"></td>
+            <td><input type="date" class="form-control" name="search_date_administered" placeholder="Search Date"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for vaccination in vaccinations %}
+        <tr>
+            <td>{{ vaccination.vaccination_id }}</td>
+            <td>{{ vaccination.citizen }}</td>
+            <td>{{ vaccination.vaccine_type }}</td>
+            <td>{{ vaccination.date_administered }}</td>
+            <td>
+                <a href="{% url 'vaccination_update' vaccination.vaccination_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'vaccination_delete' vaccination.vaccination_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No vaccination records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'vaccination_create' %}" class="btn btn-success">Add New Vaccination Record</a>
+</form>
+{% endblock %}

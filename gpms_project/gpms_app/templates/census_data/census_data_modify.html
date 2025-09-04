@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'census_data_modify' %}">
+<h2>Modify Census Data</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Census Data ID</th>
+            <th>Citizen ID</th>
+            <th>Event Type</th>
+            <th>Event Date</th>
+            <th>Details</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_census_id" placeholder="Search Census Data ID"></td>
+            <td><input type="number" class="form-control" name="search_citizen" placeholder="Search Citizen ID"></td>
+            <td><input type="text" class="form-control" name="search_event_type" placeholder="Search Event Type"></td>
+            <td><input type="date" class="form-control" name="search_event_date"></td>
+            <td><input type="text" class="form-control" name="search_details" placeholder="Search Details"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for data in census_data %}
+        <tr>
+            <td>{{ data.id }}</td>
+            <td>{{ data.citizen }}</td>
+            <td>{{ data.event_type }}</td>
+            <td>{{ data.event_date }}</td>
+            <td>{{ data.details }}</td>
+            <td>
+            <a href="{% url 'census_data_update' data.id %}" class="btn btn-primary btn-sm">Update</a>
+            <a href="{% url 'census_data_delete' data.id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No census data found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</form>
+<a href="{% url 'census_data_create' %}" class="btn btn-success">Add New Census Data</a>
+{% endblock %}

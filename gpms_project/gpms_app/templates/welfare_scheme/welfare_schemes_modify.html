@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{% url 'welfare_schemes_modify' %}">
+<h2>Modify Welfare Schemes</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Scheme ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Budget Allocation</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td><input type="number" class="form-control" name="search_scheme_id" placeholder="Search Scheme ID"></td>
+            <td><input type="text" class="form-control" name="search_scheme_name" placeholder="Search Name"></td>
+            <td><input type="text" class="form-control" name="search_scheme_description" placeholder="Search Description"></td>
+            <td><input type="text" class="form-control" name="search_scheme_budget_allocation" placeholder="Search Budget Allocation"></td>
+            <td><button type="submit" class="btn btn-primary">Search</button></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for scheme in schemes %}
+        <tr>
+            <td>{{ scheme.scheme_id }}</td>
+            <td>{{ scheme.name }}</td>
+            <td>{{ scheme.description }}</td>
+            <td>{{ scheme.budget_allocation }}</td>
+            <td>
+                <a href="{% url 'welfare_scheme_update' scheme.scheme_id %}" class="btn btn-primary btn-sm">Update</a>
+                <a href="{% url 'welfare_scheme_delete' scheme.scheme_id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No welfare schemes found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'welfare_scheme_create' %}" class="btn btn-success">Create New Scheme</a>
+</form>
+{% endblock %}
